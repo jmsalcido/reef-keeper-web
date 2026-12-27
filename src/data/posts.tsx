@@ -5,6 +5,7 @@ import { fishArrivalJourneyPost } from './posts/fishArrivalJourney';
 import { waterChangeSchedulePost } from './posts/waterChangeSchedule';
 import { reefKeeperProPost } from './posts/reefKeeperPro';
 import { multipleAquariumsPost } from './posts/multipleAquariums';
+import { reefKeeperMacPost } from './posts/reefKeeperMac';
 import type { Post, PublishedPost } from './posts/types';
 
 export type { ComingSoonPost, Post, PublishedPost } from './posts/types';
@@ -34,6 +35,7 @@ const ReleaseScreenshot = ({ src, alt, caption }: { src: string; alt: string; ca
 );
 
 export const posts: Post[] = [
+  reefKeeperMacPost,
   multipleAquariumsPost,
   reefKeeperProPost,
   waterChangeSchedulePost,
