@@ -52,6 +52,13 @@ const CheckLight = () => (
   </svg>
 );
 
+const Arrow = () => (
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
 const FAQS = [
   {
     q: 'Is Reef Keeper free?',
@@ -75,7 +82,7 @@ const FAQS = [
   },
   {
     q: 'Is my data backed up?',
-    a: 'Your logs sync securely across your devices via iCloud, so your history is safe even if you switch to a new iPhone.',
+    a: 'Your records are stored on your device. Turn on iCloud Sync in Settings to also keep a copy in your private iCloud and see the same tanks on your iPhone and iPad. It is free on every plan, optional, and off until you turn it on.',
   },
 ];
 
@@ -154,6 +161,16 @@ export function Landing() {
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,.7)', border: '1px solid var(--border-divider)', padding: '6px 14px', borderRadius: 'var(--radius-pill)', fontSize: 11.5, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--teal-600)' }}>
               Aquarium tracker for iOS
+            </div>
+            <div style={{ marginTop: 14 }}>
+              <Link
+                to="/blog/$slug"
+                params={{ slug: 'reef-keeper-for-mac' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 14.5, fontWeight: 700, color: 'var(--teal-600)' }}
+              >
+                Coming soon: Reef Keeper for Mac
+                <Arrow />
+              </Link>
             </div>
             <h1 style={{ fontSize: 60, lineHeight: 1.04, fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--ocean-900)', margin: '22px 0 0', textWrap: 'balance' } as CSSProperties}>
               Keep every tank<br />in safe range.
@@ -280,6 +297,34 @@ export function Landing() {
         </div>
       </section>
 
+      {/* MAC APP */}
+      <section id="mac" style={{ maxWidth: 1140, margin: '0 auto', padding: '96px 28px' }}>
+        <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto' }}>
+          <div style={overline}>Coming soon</div>
+          <h2 style={sectionH2}>Reef Keeper for Mac</h2>
+          <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--text-body)', margin: '16px 0 0' }}>
+            Compare your parameters side by side, type a full water test in one row, and keep your
+            tanks in sync with your iPhone through iCloud. The Mac app is in App Store review now.
+          </p>
+          <Link
+            to="/blog/$slug"
+            params={{ slug: 'reef-keeper-for-mac' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, marginTop: 20, fontSize: 16, fontWeight: 700, color: 'var(--teal-600)' }}
+          >
+            See what’s coming to the Mac
+            <Arrow />
+          </Link>
+        </div>
+        <img
+          src="/blog/reef-keeper-mac/trends.jpg"
+          alt="Reef Keeper for Mac showing six water parameter charts side by side, with dose markers and shaded safe ranges."
+          width={1800}
+          height={1153}
+          loading="lazy"
+          style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto', margin: '48px auto 0', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)' }}
+        />
+      </section>
+
       {/* PRICING */}
       <section id="pricing" style={{ background: 'var(--surface-app)' }}>
         <div style={{ maxWidth: 1140, margin: '0 auto', padding: '96px 28px' }}>
@@ -314,7 +359,7 @@ export function Landing() {
               <div style={{ fontSize: 14, color: 'rgba(255,255,255,.75)', marginTop: 6 }}>Just $3.75/mo, billed once a year.</div>
               <div style={{ height: 1, background: 'rgba(255,255,255,.16)', margin: '22px 0' }} />
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
-                {['Everything in Monthly', 'Two months free vs. monthly', 'iCloud sync across devices'].map((t) => (
+                {['Everything in Monthly', 'Two months free vs. monthly', 'Cancel anytime'].map((t) => (
                   <li key={t} style={{ display: 'flex', gap: 10, fontSize: 14.5, color: 'rgba(255,255,255,.92)' }}>
                     <CheckLight />
                     {t}
