@@ -123,8 +123,7 @@ For a Cloudflare Git integration, use `npm run build` as the build command and
 ## Notes / handoff
 
 - App screenshots live in `public/landing/`. The iPhone ones came from an
-  unfinished app branch: retake them before launching this design.
-- Hold the deploy until the redesigned iPhone app is on the App Store.
+  unfinished app branch: retake them when the redesigned app ships.
 - `MAC_APP_LIVE` in `src/config.ts` switches the landing page's Mac copy.
 - The logo comes from the app's own icon file. Do not redraw it.
 - Pricing copy ($4.99 / $44.99 / $99.99 lifetime) lives in `Landing.tsx`.
