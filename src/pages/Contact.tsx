@@ -227,9 +227,9 @@ export function Contact() {
       <Nav variant="inner" />
 
       <section style={{ background: 'var(--color-bg-gradient)', borderBottom: '1px solid var(--border-divider)' }}>
-        <div style={{ maxWidth: 880, margin: '0 auto', padding: '72px 28px 64px' }}>
+        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '72px clamp(20px, 4vw, 48px) 64px' }}>
           <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--teal-600)' }}>
-            Reef Keeper support
+            ReefKeeper support
           </div>
           <h1 style={{ fontSize: 48, lineHeight: 1.08, fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--ocean-900)', margin: '16px 0 0' }}>
             Contact support
@@ -246,9 +246,9 @@ export function Contact() {
         <div
           className="rk-contact-grid"
           style={{
-            maxWidth: 1080,
+            maxWidth: 1160,
             margin: '0 auto',
-            padding: '64px 28px 96px',
+            padding: '64px clamp(20px, 4vw, 48px) 96px',
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1fr) 320px',
             gap: 28,

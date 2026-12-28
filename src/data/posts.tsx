@@ -268,7 +268,7 @@ export const posts: Post[] = [
           does not show the problem is over.
         </p>
         <p>
-          Reef Keeper gives readings, maintenance actions, and observations one place to live. Log
+          ReefKeeper gives readings, maintenance actions, and observations one place to live. Log
           the results as you test, use the trend to see whether the aquarium is truly recovering, and
           set a reminder for the next check. Once ammonia and nitrite are stable, our{' '}
           <Link to="/blog/$slug" params={{ slug: 'high-nitrate-in-aquarium' }} className="link">
@@ -279,7 +279,7 @@ export const posts: Post[] = [
 
         <ArticleConversionCta
           heading="Make the recovery easier to read"
-          body="Log water tests, water changes, equipment events, feeding changes, and fish behavior in Reef Keeper so the next decision is based on your tank’s actual trend."
+          body="Log water tests, water changes, equipment events, feeding changes, and fish behavior in ReefKeeper so the next decision is based on your tank’s actual trend."
           articleSlug="how-to-lower-nitrite-in-fish-tank"
           articleTitle="How to Lower Nitrite in a Fish Tank: Safe Steps to Take Now"
         />
@@ -550,7 +550,7 @@ export const posts: Post[] = [
 
         <ArticleConversionCta
           heading="Make the first week easier to read"
-          body="Log water tests, new livestock, maintenance, and behavior in Reef Keeper so the next change in your tank is easier to spot."
+          body="Log water tests, new livestock, maintenance, and behavior in ReefKeeper so the next change in your tank is easier to spot."
           articleSlug="why-do-my-new-fish-keep-dying"
           articleTitle="Why Do My New Fish Keep Dying? A First-Week Checklist"
         />
@@ -878,7 +878,7 @@ export const posts: Post[] = [
         <p>
           In an ammonia event, the most useful information is often the sequence: when a fish was
           added, when the filter slowed, what you fed, how much water you changed, and what each
-          test showed afterward. Reef Keeper gives those readings and care actions one place to
+          test showed afterward. ReefKeeper gives those readings and care actions one place to
           live. Log the results as you test, use the trend to see whether the tank is truly
           recovering, and set a reminder for the next follow-up check.
         </p>
@@ -914,12 +914,12 @@ export const posts: Post[] = [
     category: 'Product updates',
     categoryColor: 'var(--teal-600)',
     readTime: '5 min read',
-    title: 'Reef Keeper 1.3: Guided care plans for the moments that matter',
-    seoTitle: 'Reef Keeper 1.3: Guided Care Plans for Aquarium Care',
+    title: 'ReefKeeper 1.3: Guided care plans for the moments that matter',
+    seoTitle: 'ReefKeeper 1.3: Guided Care Plans for Aquarium Care',
     metaDescription:
-      'Reef Keeper 1.3 introduces Guided Care Plans for new tank cycling, high nitrate recovery, and repeatable weekly aquarium maintenance.',
+      'ReefKeeper 1.3 introduces Guided Care Plans for new tank cycling, high nitrate recovery, and repeatable weekly aquarium maintenance.',
     excerpt:
-      'Reef Keeper 1.3 turns three stressful aquarium moments into clear next steps: cycle a new tank, recover from high nitrate, and keep weekly care on track.',
+      'ReefKeeper 1.3 turns three stressful aquarium moments into clear next steps: cycle a new tank, recover from high nitrate, and keep weekly care on track.',
     gradient: 'linear-gradient(135deg,var(--teal-600),var(--ocean-900))',
     image: '/blog/reefkeeper-1.3.0/new-tank-cycle.jpg',
     relatedSlugs: ['aquarium-maintenance-schedule', 'high-nitrate-in-aquarium'],
@@ -928,7 +928,7 @@ export const posts: Post[] = [
     content: () => (
       <>
         <p>
-          Today we’re releasing <strong>Reef Keeper 1.3.0 (build 4)</strong>, a focused update built
+          Today we’re releasing <strong>ReefKeeper 1.3.0 (build 4)</strong>, a focused update built
           around a simple idea: aquarium care is easier when the app helps you decide what to do
           next. The release introduces Guided Care Plans for three situations that often create the
           most uncertainty—starting a new tank, responding to elevated nitrate, and staying
@@ -949,14 +949,14 @@ export const posts: Post[] = [
           have passed.
         </p>
         <p>
-          Reef Keeper also explains what it is looking for: three complete checks with zero ammonia,
+          ReefKeeper also explains what it is looking for: three complete checks with zero ammonia,
           zero nitrite, detectable nitrate, and at least four days between the first and last
           qualifying check. That gives new tank owners a clear definition of progress while leaving
           the actual decision grounded in the water results.
         </p>
         <ReleaseScreenshot
           src="/blog/reefkeeper-1.3.0/new-tank-cycle.jpg"
-          alt="Reef Keeper's New Tank Cycle plan with a selected every-two-days testing cadence"
+          alt="ReefKeeper's New Tank Cycle plan with a selected every-two-days testing cadence"
           caption="Start a measured cycle for every new tank."
         />
 
@@ -975,7 +975,7 @@ export const posts: Post[] = [
         </p>
         <ReleaseScreenshot
           src="/blog/reefkeeper-1.3.0/high-nitrate-recovery.jpg"
-          alt="Reef Keeper's High Nitrate Recovery plan with water-change scenarios and retest options"
+          alt="ReefKeeper's High Nitrate Recovery plan with water-change scenarios and retest options"
           caption="A clear recovery plan for elevated nitrate."
         />
 
@@ -994,7 +994,7 @@ export const posts: Post[] = [
         </p>
         <ReleaseScreenshot
           src="/blog/reefkeeper-1.3.0/weekly-care-plan.jpg"
-          alt="Reef Keeper's Weekly Care Plan showing weekly progress, overdue tasks, and completed care"
+          alt="ReefKeeper's Weekly Care Plan showing weekly progress, overdue tasks, and completed care"
           caption="Small weekly actions add up to a healthier, easier-to-understand tank."
         />
 
@@ -1027,7 +1027,7 @@ export const posts: Post[] = [
 
         <h2>Built around the next useful action</h2>
         <p>
-          Reef Keeper 1.3 is about giving aquarium owners a little more confidence at the exact
+          ReefKeeper 1.3 is about giving aquarium owners a little more confidence at the exact
           moment they need it. A new tank gets a testing rhythm. A high nitrate reading gets a
           recovery path. Ongoing maintenance gets a weekly home.
         </p>
@@ -1233,7 +1233,7 @@ export const posts: Post[] = [
         <p>
           The most valuable question is not “How do I fix this one reading?” but “What was nitrate
           doing before I noticed it?” Log every test on the same day, alongside water changes and
-          tank notes. Reef Keeper makes that lightweight: record the value in seconds, see the line
+          tank notes. ReefKeeper makes that lightweight: record the value in seconds, see the line
           over time, and set a reminder for the next check or maintenance task.
         </p>
         <p>
@@ -1373,7 +1373,7 @@ export const posts: Post[] = [
         <p>
           Cloudy water is easier to solve when you can see the sequence before it: a new fish, a
           missed task, a longer light period, then a nitrate climb and haze. Log test results,
-          water changes, feeding changes, and equipment service in one place. Reef Keeper turns
+          water changes, feeding changes, and equipment service in one place. ReefKeeper turns
           those notes into a usable tank history and can remind you when testing or maintenance is
           due.
         </p>
@@ -1486,7 +1486,7 @@ export const posts: Post[] = [
         <p>
           The best testing schedule is the one you don’t have to think about. Pick a fixed day,
           keep your kit somewhere visible, and set a recurring reminder so it’s never a decision.
-          Reef Keeper was built around exactly this loop —{' '}
+          ReefKeeper was built around exactly this loop —{' '}
           <strong>log a reading in seconds, see the trend, get nudged when the next test is due</strong>{' '}
           — so consistency becomes the default instead of the goal.
         </p>
@@ -1817,10 +1817,10 @@ export const posts: Post[] = [
           stocking.
         </p>
 
-        <h2>How Reef Keeper helps the schedule stick</h2>
+        <h2>How ReefKeeper helps the schedule stick</h2>
         <p>
           The hardest part of aquarium maintenance is not knowing what to do. It is remembering
-          what is due, doing it on time, and seeing whether it worked. Reef Keeper helps by letting
+          what is due, doing it on time, and seeing whether it worked. ReefKeeper helps by letting
           you create recurring reminders for water changes, filter service, testing, dosing, and
           other tank-specific tasks. To turn this checklist into a plan for your own tank, try the{' '}
           <Link to="/tools/aquarium-maintenance-schedule" className="link">
@@ -1837,7 +1837,7 @@ export const posts: Post[] = [
         <p>
           Considering a paid tracking app? Our guide to{' '}
           <Link to="/blog/$slug" params={{ slug: 'is-reef-keeper-pro-worth-it' }} className="link">
-            when Reef Keeper Pro is worth it
+            when ReefKeeper Pro is worth it
           </Link>{' '}
           explains how unlimited aquariums, advanced graphs, custom ranges, and export fit into
           an ongoing care routine, with a comparison of the available plans.
@@ -1939,7 +1939,7 @@ export const posts: Post[] = [
         <h2>Option 3: app-based tracking</h2>
         <p>
           An app works well when you want speed, history, and reminders without building your own
-          system. Reef Keeper is designed around that loop: pick the tank, log the reading, and
+          system. ReefKeeper is designed around that loop: pick the tank, log the reading, and
           return later to see graphs and history. Instead of scrolling through rows, you can look at
           trends by parameter and see how the tank is changing.
         </p>
@@ -1970,13 +1970,13 @@ export const posts: Post[] = [
         </p>
         <p>
           If spreadsheets make you avoid logging, use something easier. A notebook is better than no
-          record, and an app like Reef Keeper can make the habit even lighter by pairing quick logs
+          record, and an app like ReefKeeper can make the habit even lighter by pairing quick logs
           with graphs, history, and recurring reminders.
         </p>
         <p>
           Considering a paid tracking app? Our guide to{' '}
           <Link to="/blog/$slug" params={{ slug: 'is-reef-keeper-pro-worth-it' }} className="link">
-            when Reef Keeper Pro is worth it
+            when ReefKeeper Pro is worth it
           </Link>{' '}
           explains how unlimited aquariums, advanced graphs, custom ranges, and export fit into
           an ongoing care routine, with a comparison of the available plans.
@@ -2152,7 +2152,7 @@ export const posts: Post[] = [
           than a single test on one afternoon.
         </p>
         <p>
-          Reef Keeper is useful here because you can log readings by tank and see graphs over time.
+          ReefKeeper is useful here because you can log readings by tank and see graphs over time.
           Pair that with a recurring{' '}
           <Link to="/blog/$slug" params={{ slug: 'aquarium-maintenance-schedule' }} className="link">
             aquarium maintenance schedule
@@ -2242,7 +2242,7 @@ export const posts: Post[] = [
           complicated.
         </p>
         <p>
-          Reef Keeper is strongest when you care about three things: reminders, trends, and multiple
+          ReefKeeper is strongest when you care about three things: reminders, trends, and multiple
           tanks. You can track water readings, review history, see graphs, and set recurring tasks
           for water changes, testing, dosing, filter cleaning, and other maintenance. Each tank gets
           its own history, which matters if you keep a reef, freshwater tank, and quarantine setup
@@ -2276,13 +2276,13 @@ export const posts: Post[] = [
           illness, ammonia, or coral stress appeared, you can respond more calmly.
         </p>
         <p>
-          Reef Keeper fits that role for hobbyists who want structure without spreadsheet upkeep:
+          ReefKeeper fits that role for hobbyists who want structure without spreadsheet upkeep:
           quick logs, readable trends, recurring reminders, and separate histories for every tank.
         </p>
         <p>
           Considering a paid tracking app? Our guide to{' '}
           <Link to="/blog/$slug" params={{ slug: 'is-reef-keeper-pro-worth-it' }} className="link">
-            when Reef Keeper Pro is worth it
+            when ReefKeeper Pro is worth it
           </Link>{' '}
           explains how unlimited aquariums, advanced graphs, custom ranges, and export fit into
           an ongoing care routine, with a comparison of the available plans.
@@ -2426,9 +2426,9 @@ export const posts: Post[] = [
           can help you pick a system.
         </p>
 
-        <h2>How Reef Keeper helps prevent repeat losses</h2>
+        <h2>How ReefKeeper helps prevent repeat losses</h2>
         <p>
-          Reef Keeper is built to make tracking easier before there is a crisis. You can log water
+          ReefKeeper is built to make tracking easier before there is a crisis. You can log water
           parameters by tank, review graphs and history, and set recurring reminders so testing,
           water changes, and maintenance do not depend on memory.
         </p>
@@ -2442,7 +2442,7 @@ export const posts: Post[] = [
         <aside className="article-conversion-cta" aria-labelledby="fish-losses-cta-title">
           <h2 id="fish-losses-cta-title">Give your tank a clearer history</h2>
           <p>
-            Log water tests and maintenance in Reef Keeper so the next change in your tank is easier
+            Log water tests and maintenance in ReefKeeper so the next change in your tank is easier
             to spot. Need help with the app? Our support team is here for you.
           </p>
           <div className="article-conversion-cta__actions">
@@ -2452,7 +2452,7 @@ export const posts: Post[] = [
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download Reef Keeper
+              Download ReefKeeper
             </a>
             <Link className="article-conversion-cta__contact" to="/contact">
               Contact us

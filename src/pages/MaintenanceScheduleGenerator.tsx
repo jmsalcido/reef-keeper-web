@@ -38,7 +38,7 @@ import {
 
 const PATH = '/tools/aquarium-maintenance-schedule';
 const TOOL_NAME = 'Aquarium Maintenance Schedule Generator';
-const SEO_TITLE = 'Free Aquarium Maintenance Schedule Generator | Reef Keeper';
+const SEO_TITLE = 'Free Aquarium Maintenance Schedule Generator | ReefKeeper';
 const META_DESCRIPTION =
   'Create a free aquarium maintenance schedule for freshwater, planted, or reef tanks. Edit daily, weekly, and monthly tasks, then save as PDF or calendar.';
 const LAST_REVIEWED = '2026-10-08';
@@ -541,9 +541,9 @@ export function MaintenanceScheduleGenerator() {
           <ToolCta
             toolName="aquarium_maintenance_schedule"
             heading="Want automatic reminders and a history of completed maintenance?"
-            label="Get Reef Keeper on the App Store"
+            label="Get ReefKeeper on the App Store"
           >
-            Reef Keeper’s Weekly Care Plan turns this schedule into a checklist with local
+            ReefKeeper’s Weekly Care Plan turns this schedule into a checklist with local
             reminders, lets you mark each task completed or skipped, and shows what is overdue.
           </ToolCta>
         </section>

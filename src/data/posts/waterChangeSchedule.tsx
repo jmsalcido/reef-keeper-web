@@ -345,7 +345,7 @@ export const waterChangeSchedulePost: PublishedPost = {
 
       <h2>Make water changes easier to repeat</h2>
       <p>
-        Reef Keeper helps turn water changes into a consistent routine. Add “Water change” to a
+        ReefKeeper helps turn water changes into a consistent routine. Add “Water change” to a
         Weekly Care Plan, choose the day, and enable an optional local reminder—or create a
         recurring maintenance task and add the target amount to its title or notes. If you test
         before and after a change, save each reading separately; Trends can then show how those
@@ -415,7 +415,7 @@ export const waterChangeSchedulePost: PublishedPost = {
         body="Build a Weekly Care Plan for your aquarium and keep the next water change visible."
         articleSlug="how-often-to-change-aquarium-water"
         articleTitle="How Often Should You Change Aquarium Water? A Test-Driven Schedule"
-        downloadLabel="Download Reef Keeper on iPhone"
+        downloadLabel="Download ReefKeeper on iPhone"
       />
 
       <h2>Sources and further reading</h2>

@@ -26,11 +26,10 @@ export function AppStoreButton({
         display: 'inline-flex',
         alignItems: 'center',
         gap: 11,
-        background: light ? '#fff' : 'var(--ocean-900)',
+        background: light ? '#fff' : 'var(--action-primary)',
         color: light ? 'var(--ocean-900)' : '#fff',
         padding: '13px 22px',
-        borderRadius: 14,
-        boxShadow: 'var(--shadow-md)',
+        borderRadius: 'var(--radius-lg)',
       }}
     >
       <AppleGlyph size={glyph} color={light ? 'currentColor' : '#fff'} />
@@ -42,7 +41,7 @@ export function AppStoreButton({
           textAlign: 'left',
         }}
       >
-        <span style={{ fontSize: 10.5, fontWeight: 500, opacity: light ? 0.7 : 0.85 }}>
+        <span style={{ fontSize: 12, fontWeight: 500, opacity: 0.85 }}>
           Download on the
         </span>
         <span style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em' }}>

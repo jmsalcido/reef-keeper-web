@@ -55,7 +55,7 @@ export function ArticleFeedback({ slug, title, category }: ArticleFeedbackProps)
       {response ? (
         <>
           <h2 id="article-feedback-heading">Thanks for your feedback</h2>
-          <p>It helps us make the Reef Keeper journal more useful.</p>
+          <p>It helps us make the ReefKeeper journal more useful.</p>
         </>
       ) : (
         <>

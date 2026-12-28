@@ -9,9 +9,9 @@ export const multipleAquariumsPost: PublishedPost = {
   categoryColor: 'var(--teal-600)',
   readTime: '5 min read',
   title: 'How to Manage Multiple Aquariums Without Mixing Up Their Care',
-  seoTitle: 'How to Manage Multiple Aquariums | Reef Keeper',
+  seoTitle: 'How to Manage Multiple Aquariums | ReefKeeper',
   metaDescription:
-    'Keep water tests, maintenance, and follow-ups organized for every tank. Build a simple multi-aquarium routine and see where Reef Keeper Pro fits.',
+    'Keep water tests, maintenance, and follow-ups organized for every tank. Build a simple multi-aquarium routine and see where ReefKeeper Pro fits.',
   excerpt:
     'Your second tank needs its own history. Here is a practical way to keep readings and recurring care organized as your aquarium collection grows.',
   gradient: 'linear-gradient(135deg,var(--teal-600),var(--ocean-900))',
@@ -30,7 +30,7 @@ export const multipleAquariumsPost: PublishedPost = {
       <p>
         <strong>The simplest way to manage multiple aquariums is to give each tank its own
         record, log results before moving to the next tank, and schedule care for each aquarium
-        separately.</strong> Reef Keeper brings that workflow to your phone, and Pro includes
+        separately.</strong> ReefKeeper brings that workflow to your phone, and Pro includes
         unlimited aquariums when you need room for your whole collection.
       </p>
 
@@ -94,10 +94,10 @@ export const multipleAquariumsPost: PublishedPost = {
 
       <ArticleConversionCta
         heading="Give your second tank its own history"
-        body="Download Reef Keeper, then choose Pro in the app for unlimited aquariums. Start with the tanks you care for today and keep each one’s records together."
+        body="Download ReefKeeper, then choose Pro in the app for unlimited aquariums. Start with the tanks you care for today and keep each one’s records together."
         articleSlug="how-to-manage-multiple-aquariums"
         articleTitle="How to Manage Multiple Aquariums Without Mixing Up Their Care"
-        downloadLabel="Get Reef Keeper for your tanks"
+        downloadLabel="Get ReefKeeper for your tanks"
       />
 
       <h2>Review the history before repeating the same job</h2>
@@ -112,7 +112,7 @@ export const multipleAquariumsPost: PublishedPost = {
         date and unit; leave gaps where you do not have a reliable record.
       </p>
 
-      <h2>When does Reef Keeper Pro make sense?</h2>
+      <h2>When does ReefKeeper Pro make sense?</h2>
       <p>
         Pro is a practical fit when you want unlimited aquariums, advanced graphing, custom
         safe ranges, or data export. For a keeper adding more tanks, the first benefit is
@@ -124,9 +124,9 @@ export const multipleAquariumsPost: PublishedPost = {
         what care the aquarium needs. Export can help you keep a separate copy of your data.
       </p>
       <p>
-        Reef Keeper is free to download, with Pro available as an in-app purchase. See our{' '}
+        ReefKeeper is free to download, with Pro available as an in-app purchase. See our{' '}
         <Link to="/blog/$slug" params={{ slug: 'is-reef-keeper-pro-worth-it' }} className="link">
-          guide to choosing Reef Keeper Pro
+          guide to choosing ReefKeeper Pro
         </Link>{' '}
         for a fuller comparison, and review current pricing and terms in the app before purchasing.
         Feature availability is described in the{' '}
@@ -137,7 +137,7 @@ export const multipleAquariumsPost: PublishedPost = {
 
       <h2>Make your next testing session the starting point</h2>
       <ol>
-        <li>Download Reef Keeper and choose Pro if you need unlimited aquariums.</li>
+        <li>Download ReefKeeper and choose Pro if you need unlimited aquariums.</li>
         <li>Add your tanks with names that are easy to tell apart.</li>
         <li>Record each tank’s next actual test results before moving to the next aquarium.</li>
         <li>Set up the recurring maintenance tasks that fit each tank.</li>

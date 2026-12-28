@@ -376,7 +376,7 @@ export function buildIcs({
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Reef Keeper//Aquarium Maintenance Schedule//EN',
+    'PRODID:-//ReefKeeper//Aquarium Maintenance Schedule//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'X-WR-CALNAME:Aquarium maintenance',

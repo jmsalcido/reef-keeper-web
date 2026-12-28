@@ -22,7 +22,7 @@ import {
 
 const PATH = '/tools/water-change-calculator';
 const TOOL_NAME = 'Aquarium Water Change Calculator';
-const SEO_TITLE = 'Aquarium Water Change Calculator for Nitrate | Reef Keeper';
+const SEO_TITLE = 'Aquarium Water Change Calculator for Nitrate | ReefKeeper';
 const META_DESCRIPTION =
   'Free aquarium water change calculator. Enter tank size and nitrate readings to see what % to change, how many gallons or liters to replace, and your new ppm.';
 
@@ -353,9 +353,9 @@ export function WaterChangeCalculator() {
           <ToolCta
             toolName="water_change_calculator"
             heading="Want to track your water parameters and know when to test again?"
-            label="Get Reef Keeper for free"
+            label="Get ReefKeeper for free"
           >
-            Log every reading in seconds, see your nitrate trend, and follow Reef Keeper’s High
+            Log every reading in seconds, see your nitrate trend, and follow ReefKeeper’s High
             Nitrate Recovery plan with water-change scenarios and retest reminders.
           </ToolCta>
         </section>

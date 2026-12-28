@@ -38,7 +38,7 @@ export function Article() {
   return (
     <>
       <SeoHead
-        title={post.seoTitle ?? `${post.title} | Reef Keeper`}
+        title={post.seoTitle ?? `${post.title} | ReefKeeper`}
         description={post.metaDescription ?? post.excerpt}
         canonicalUrl={canonicalUrl(`/blog/${post.slug}`)}
         type="article"
@@ -82,7 +82,7 @@ export function Article() {
           <div style={{ background: 'var(--color-header-gradient)', borderRadius: 'var(--radius-xl)', padding: 36, textAlign: 'center', boxShadow: 'var(--shadow-md)' }}>
             <h3 style={{ fontSize: 24, fontWeight: 800, color: '#fff', margin: 0, letterSpacing: '-0.01em' }}>Log every reading in seconds</h3>
             <p style={{ fontSize: 16, color: 'rgba(255,255,255,.78)', margin: '12px auto 0', maxWidth: 380, lineHeight: 1.5 }}>
-              Reef Keeper tracks your trends and reminds you when each test is due. Free on the App
+              ReefKeeper tracks your trends and reminds you when each test is due. Free on the App
               Store.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>

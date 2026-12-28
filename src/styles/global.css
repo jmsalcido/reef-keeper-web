@@ -12,10 +12,15 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--text-strong);
-  background: var(--white);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
 }
 
 a {
@@ -33,22 +38,6 @@ img {
 
 ::selection {
   background: var(--teal-100);
-}
-
-@keyframes rk-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes rk-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
 }
 
 /* ---- Article prose ---- */
@@ -258,12 +247,6 @@ img {
 
 /* ---- Responsive ---- */
 @media (max-width: 900px) {
-  .rk-hero-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .rk-hero-phone {
-    display: none !important;
-  }
   .rk-grid-2,
   .rk-grid-3 {
     grid-template-columns: 1fr !important;
@@ -279,9 +262,6 @@ img {
     grid-template-columns: 1fr !important;
     gap: 28px !important;
   }
-  .rk-pricing-featured {
-    transform: none !important;
-  }
   .article-conversion-cta__actions {
     flex-direction: column;
   }
@@ -289,11 +269,9 @@ img {
 
 @media (max-width: 640px) {
   .rk-nav {
-    padding: 12px 18px !important;
+    grid-template-columns: 1fr auto auto !important;
+    padding: 12px 20px !important;
     gap: 12px !important;
-  }
-  .rk-nav > a:first-child img {
-    height: 30px !important;
   }
   .rk-nav-links {
     gap: 0 !important;
@@ -307,86 +285,6 @@ img {
   }
   .rk-nav > a:last-child span {
     font-size: 13px !important;
-  }
-}
-
-/* Latest guides: a bounded homepage preview, independent of other grids. */
-.rk-latest-guides-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.rk-guide-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface-card);
-  border: 1px solid var(--border-divider);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-}
-.rk-guide-card:hover {
-  border-color: var(--teal-600);
-}
-.rk-guide-card:focus-visible {
-  outline: 3px solid var(--teal-600);
-  outline-offset: 4px;
-}
-.rk-guide-card-art { height: 80px; }
-.rk-guide-card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 22px;
-}
-.rk-guide-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.rk-guide-read-time {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--text-muted);
-}
-.rk-guide-card h3 {
-  font-size: 18px;
-  line-height: 1.3;
-  margin: 10px 0 0;
-  color: var(--text-strong);
-}
-.rk-guide-card p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  margin: 10px 0 20px;
-}
-.rk-guide-read-link {
-  margin-top: auto;
-  color: var(--teal-600);
-  font-size: 14px;
-  font-weight: 700;
-}
-@media (max-width: 760px) {
-  .rk-latest-guides-grid { grid-template-columns: 1fr; gap: 16px; }
-  .rk-guide-card-art { height: 8px; }
-  .rk-guide-card-body { padding: 20px; }
-  .rk-latest-guides-header {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 18px !important;
-    margin-bottom: 24px !important;
   }
 }
 

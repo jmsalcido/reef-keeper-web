@@ -13,21 +13,21 @@ export function BlogIndex() {
       <Nav variant="inner" />
 
       <section style={{ background: 'var(--color-bg-gradient)', borderBottom: '1px solid var(--border-divider)' }}>
-        <div style={{ maxWidth: 880, margin: '0 auto', padding: '72px 28px 64px' }}>
+        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '72px clamp(20px, 4vw, 48px) 64px' }}>
           <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--teal-600)' }}>
-            The Reef Keeper journal
+            The ReefKeeper journal
           </div>
           <h1 style={{ fontSize: 48, lineHeight: 1.08, fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--ocean-900)', margin: '16px 0 0' }}>
             Keep healthier tanks
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--text-body)', maxWidth: 560, margin: '18px 0 0' }}>
             Practical guides on water testing, fish health, maintenance, and reading your parameter
-            trends — written for hobbyists, by the team behind Reef Keeper.
+            trends — written for hobbyists, by the team behind ReefKeeper.
           </p>
         </div>
       </section>
 
-      <section style={{ maxWidth: 1080, margin: '0 auto', padding: '64px 28px 96px' }}>
+      <section style={{ maxWidth: 1160, margin: '0 auto', padding: '64px clamp(20px, 4vw, 48px) 96px' }}>
         {/* Featured */}
         <Link
           to="/blog/$slug"
@@ -106,7 +106,7 @@ export function BlogIndex() {
         <div style={{ maxWidth: 760, margin: '0 auto', padding: '72px 28px', textAlign: 'center' }}>
           <h2 style={{ fontSize: 32, lineHeight: 1.15, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', margin: 0 }}>Put it into practice</h2>
           <p style={{ fontSize: 17, lineHeight: 1.55, color: 'rgba(255,255,255,.78)', margin: '14px auto 0', maxWidth: 460 }}>
-            Reef Keeper logs every reading and reminds you of the next task. Free on the App Store.
+            ReefKeeper logs every reading and reminds you of the next task. Free on the App Store.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: 28 }}>
             <AppStoreButton variant="light" />

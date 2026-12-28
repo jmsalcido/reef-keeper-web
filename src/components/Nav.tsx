@@ -34,7 +34,7 @@ export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) 
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        background: 'rgba(255,255,255,.82)',
+        background: 'rgba(251,249,246,.92)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         borderBottom: '1px solid var(--border-divider)',
@@ -43,26 +43,26 @@ export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) 
       <nav
         className="rk-nav"
         style={{
-          maxWidth: 1140,
+          maxWidth: 1160,
           margin: '0 auto',
-          padding: '14px 28px',
-          display: 'flex',
+          padding: '12px clamp(20px, 4vw, 48px)',
+          display: 'grid',
+          gridTemplateColumns: '1fr auto 1fr',
           alignItems: 'center',
-          justifyContent: 'space-between',
           gap: 24,
         }}
       >
-        <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>
-          <img
-            src="/logo-wordmark.svg"
-            alt="Reef Keeper"
-            style={{ height: 34, width: 'auto' }}
-          />
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img src="/logo-mark.svg" alt="" width={36} height={36} />
+          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text-strong)' }}>
+            ReefKeeper
+          </span>
         </Link>
         <div className="rk-nav-links" style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
-          {sectionLink('features', 'Features')}
-          {sectionLink('screens', 'The app')}
+          {sectionLink('log', 'iPhone')}
+          {sectionLink('mac', 'Mac')}
           {sectionLink('pricing', 'Pricing')}
+          {sectionLink('tools', 'Free tools')}
           <Link
             to="/blog"
             style={{
@@ -79,14 +79,14 @@ export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) 
           target="_blank"
           rel="noopener noreferrer"
           style={{
+            justifySelf: 'end',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 9,
-            background: 'var(--ocean-900)',
+            background: 'var(--action-primary)',
             color: '#fff',
             padding: '9px 16px 9px 14px',
-            borderRadius: 'var(--radius-pill)',
-            boxShadow: 'var(--shadow-sm)',
+            borderRadius: 'var(--radius-md)',
           }}
         >
           <AppleGlyph size={18} />

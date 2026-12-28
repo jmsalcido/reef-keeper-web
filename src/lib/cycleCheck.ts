@@ -3,7 +3,7 @@
  *
  * The checker never calls a tank "ready" from one test or from elapsed days.
  * Its strongest result requires a streak of qualifying tests that matches the
- * Reef Keeper app's New Tank Cycle plan: three tests in a row with zero
+ * ReefKeeper app's New Tank Cycle plan: three tests in a row with zero
  * ammonia, zero nitrite, and detectable nitrate, spanning at least four days.
  */
 

@@ -36,7 +36,7 @@ import {
 
 const PATH = '/tools/aquarium-cycle-checker';
 const TOOL_NAME = 'Aquarium Cycle Checker';
-const SEO_TITLE = 'Is My Aquarium Cycled? Fish Tank Cycle Checker | Reef Keeper';
+const SEO_TITLE = 'Is My Aquarium Cycled? Fish Tank Cycle Checker | ReefKeeper';
 const META_DESCRIPTION =
   'Is your aquarium cycled? Enter ammonia, nitrite, and nitrate readings to see your nitrogen cycle stage, what each result means, and when to test next.';
 const LAST_REVIEWED = '2026-10-08';
@@ -482,8 +482,8 @@ export function AquariumCycleChecker() {
 
           <ToolCta
             toolName="aquarium_cycle_checker"
-            heading="Track your nitrogen cycle, save your test results, and get reminders with Reef Keeper."
-            label="Get Reef Keeper on the App Store"
+            heading="Track your nitrogen cycle, save your test results, and get reminders with ReefKeeper."
+            label="Get ReefKeeper on the App Store"
           >
             The New Tank Cycle plan sets a testing rhythm, reminds you when the next check is due,
             and tracks the same three-test rule this checker uses, so you can see your cycle finish
@@ -545,7 +545,7 @@ export function AquariumCycleChecker() {
             nitrate on repeated tests while ammonia is still being produced. This checker, and the
             New Tank Cycle plan in{' '}
             <Link to="/blog/$slug" params={{ slug: 'reefkeeper-1-3-guided-care-plans' }} className="link">
-              Reef Keeper 1.3
+              ReefKeeper 1.3
             </Link>
             , look for {REQUIRED_QUALIFYING_TESTS} such tests in a row spread over at least{' '}
             {REQUIRED_SPAN_DAYS} days. Even then,{' '}

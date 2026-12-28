@@ -18,7 +18,7 @@ export function ArticleConversionCta({
   body,
   articleSlug,
   articleTitle,
-  downloadLabel = 'Download Reef Keeper',
+  downloadLabel = 'Download ReefKeeper',
   contactLabel = 'Contact us',
 }: ArticleConversionCtaProps) {
   const headingId = `${articleSlug}-cta-title`;

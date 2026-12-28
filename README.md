@@ -1,6 +1,6 @@
-# Reef Keeper — Aquarium Tracker (marketing site)
+# ReefKeeper — Aquarium Tracker (marketing site)
 
-Marketing site for **Reef Keeper: Aquarium Tracker** (iOS). Landing page, blog
+Marketing site for **ReefKeeper: Aquarium Tracker** (iOS). Landing page, blog
 index, and SEO articles. Built with **React + Vite + TanStack Router** in
 TypeScript, styled with the Aqua Track design system tokens.
 
@@ -62,7 +62,7 @@ src/
     Nav.tsx             # sticky header
     Footer.tsx          # Footer + MiniFooter
     AppStoreButton.tsx  # App Store CTA + Apple glyph
-    Phones.tsx          # iPhone mockups (My Tanks / Log / Analytics / Tasks)
+    NitrateChart.tsx    # Interactive nitrate line in the landing hero
   data/
     posts.tsx           # small post registry + legacy posts during migration
     posts/
@@ -73,7 +73,7 @@ src/
     BlogIndex.tsx
     Article.tsx
 public/
-  logo-wordmark.svg, logo-mark.svg, app-icon-ios.png
+  logo-mark.svg, app-icon-ios.png
 worker/
   index.mjs             # Cloudflare Worker API routes
 wrangler.jsonc          # Cloudflare deployment and SPA routing config
@@ -87,7 +87,7 @@ wrangler.jsonc          # Cloudflare deployment and SPA routing config
   bundle.
 - **Support email** — configure `MAILGUN_API_KEY` and `MAILGUN_DOMAIN` as
   Cloudflare Worker secrets. `MAILGUN_FROM_EMAIL` is optional; when omitted,
-  the Worker uses `Reef Keeper Support <mailgun@MAILGUN_DOMAIN>`. The contact
+  the Worker uses `ReefKeeper Support <mailgun@MAILGUN_DOMAIN>`. The contact
   form posts to `/api/contact`, which sends support requests to
   `reefkeeper-support@otfusion.org` through Mailgun. Optional screenshots can
   be attached as JPG or PNG files, up to 5 files at 512 KB each.
@@ -122,8 +122,9 @@ For a Cloudflare Git integration, use `npm run build` as the build command and
 
 ## Notes / handoff
 
-- The phone mockups in `Phones.tsx` are pure CSS/SVG recreations of the app
-  screens (no screenshots). Swap in real screenshots when available.
-- The font (Plus Jakarta Sans) and Lucide-style icons are design-system
-  substitutions — see the Aqua Track design system if you have official assets.
-- Pricing copy ($4.99 / $44.99 / $99 lifetime) lives in `Landing.tsx`.
+- App screenshots live in `public/landing/`. The iPhone ones came from an
+  unfinished app branch: retake them before launching this design.
+- Hold the deploy until the redesigned iPhone app is on the App Store.
+- `MAC_APP_LIVE` in `src/config.ts` switches the landing page's Mac copy.
+- The logo comes from the app's own icon file. Do not redraw it.
+- Pricing copy ($4.99 / $44.99 / $99.99 lifetime) lives in `Landing.tsx`.

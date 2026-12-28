@@ -1,58 +1,60 @@
-/* Reef Keeper — design tokens (from the Aqua Track design system).
-   Palette sampled from the product reference: deep ocean header, soft aqua
-   gradient surface, reef-green primary action, teal accent, coral alerts. */
+/* ReefKeeper design tokens. Values match the app's palette (MacColor in
+   MacDesign.swift): mineral paper, kelp green, amber for out-of-range values.
+   The ocean/teal names predate the redesign and are kept, as in the app, so
+   existing styles pick up the new colours. */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aleo:wght@500..700&family=Instrument+Sans:wght@400..700&family=Red+Hat+Mono:wght@500;600&display=swap');
 
 :root {
-  /* ---- Brand / Ocean ---- */
-  --ocean-900: #0e2c40;
-  --ocean-800: #103a52;
-  --ocean-700: #15486a;
-  --ocean-600: #1d496a;
-  --ocean-500: #26536f;
+  /* ---- Brand / Kelp ---- */
+  --ocean-900: #00382a;
+  --ocean-800: #00452f;
+  --ocean-700: #00523c;
+  --ocean-600: #0d5f47;
+  --ocean-500: #1b6b52;
 
-  /* ---- Aqua / Teal accent ---- */
-  --teal-600: #246a7e;
-  --teal-500: #2d7d94;
-  --teal-400: #34a0b8;
-  --teal-100: #dceff4;
+  /* ---- Kelp accents ---- */
+  --teal-600: #00523c;
+  --teal-500: #1b6b52;
+  --teal-400: #7fcfae;
+  --teal-100: #e6f4ee;
 
-  /* ---- Reef green (primary action + success) ---- */
-  --green-700: #1e8a5b;
-  --green-600: #27a06a;
-  --green-500: #34b47a;
+  /* ---- Primary action + success ---- */
+  --green-700: #00452f;
+  --green-600: #00523c;
+  --green-500: #1e7a50;
   --green-100: #d3ecdd;
 
-  /* ---- Coral (danger / overdue / out-of-range) ---- */
-  --coral-700: #b83a3a;
-  --coral-600: #d84a4a;
-  --coral-100: #f8dadc;
+  /* ---- Red (danger / overdue / out-of-range) ---- */
+  --coral-700: #93000a;
+  --coral-600: #ba1a1a;
+  --coral-100: #ffdad6;
 
   /* ---- Amber (warning) ---- */
-  --amber-600: #e0961f;
-  --amber-500: #e8a33d;
-  --amber-100: #fcebcf;
+  --amber-600: #954a00;
+  --amber-500: #d97724;
+  --amber-100: #ffe3c4;
 
-  /* ---- Cool neutrals (blue-tinted grays) ---- */
-  --ink-900: #0e2c40;
-  --ink-700: #2a4a60;
-  --ink-500: #57778b;
-  --ink-400: #8aa0b0;
-  --ink-300: #c3d2dc;
-  --ink-200: #dce6ec;
-  --ink-100: #edf3f7;
+  /* ---- Warm neutrals ---- */
+  --ink-900: #1b1c1a;
+  --ink-700: #3b423e;
+  --ink-500: #56605b;
+  --ink-400: #66706b;
+  --ink-300: #bec9c2;
+  --ink-200: #d5dcd7;
+  --ink-100: #efeeeb;
 
   --white: #ffffff;
+  --paper: #fbf9f6;
 
-  /* ---- App background gradient ---- */
-  --bg-aqua-1: #d4f0fa;
-  --bg-aqua-2: #d1e3fd;
-  --surface-app: #f4f9fc;
+  /* ---- App background ---- */
+  --bg-aqua-1: #f5f3f0;
+  --bg-aqua-2: #f5f3f0;
+  --surface-app: #f5f3f0;
 
   /* ============ Semantic aliases ============ */
-  --color-bg-gradient: linear-gradient(155deg, var(--bg-aqua-1) 0%, var(--bg-aqua-2) 100%);
-  --color-header-gradient: linear-gradient(135deg, var(--ocean-700) 0%, var(--ocean-900) 100%);
+  --color-bg-gradient: var(--surface-app);
+  --color-header-gradient: var(--ocean-700);
 
   --surface-card: var(--white);
   --surface-sunken: var(--ink-100);
@@ -79,22 +81,23 @@
   --status-warning-surface: var(--amber-100);
 
   /* ---- Type ---- */
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Aleo', ui-serif, Georgia, serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* ---- Radii ---- */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
   /* ---- Elevation ---- */
-  --shadow-xs: 0 1px 2px rgba(16, 44, 64, 0.06);
-  --shadow-sm: 0 2px 8px rgba(16, 44, 64, 0.08);
-  --shadow-md: 0 8px 24px rgba(16, 44, 64, 0.1);
-  --shadow-lg: 0 18px 40px rgba(16, 44, 64, 0.16);
-  --shadow-header: 0 6px 20px rgba(14, 44, 64, 0.22);
+  --shadow-xs: 0 1px 2px rgba(27, 28, 26, 0.06);
+  --shadow-sm: 0 2px 8px rgba(27, 28, 26, 0.08);
+  --shadow-md: 0 8px 24px rgba(27, 28, 26, 0.1);
+  --shadow-lg: 0 18px 40px rgba(27, 28, 26, 0.16);
+  --shadow-header: 0 6px 20px rgba(27, 28, 26, 0.22);
 
   /* ---- Motion ---- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);

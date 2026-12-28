@@ -1,4 +1,4 @@
-/** The live App Store listing for Reef Keeper: Aquarium Tracker. */
+/** The live App Store listing for ReefKeeper: Aquarium Tracker. */
 export const APP_STORE_URL =
   'https://apps.apple.com/us/app/reefkeeper-aquarium-tracker/id6780324072';
 
@@ -8,10 +8,13 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://reefkeeper.be
   '',
 );
 
-export const APP_NAME = 'Reef Keeper: Aquarium Tracker';
-export const BRAND_NAME = 'Reef Keeper';
+export const APP_NAME = 'ReefKeeper: Aquarium Tracker';
+export const BRAND_NAME = 'ReefKeeper';
 export const APP_DESCRIPTION =
-  'Reef Keeper is the iOS aquarium tracker that logs water parameters in seconds, charts every trend, and reminds you of maintenance.';
+  'ReefKeeper is the aquarium tracker for iPhone and iPad that logs water parameters in seconds, charts every trend, and reminds you of maintenance.';
+
+/** Set to true when ReefKeeper for Mac can be downloaded from the App Store. */
+export const MAC_APP_LIVE: boolean = false;
 
 export const canonicalUrl = (path = '/') =>
   new URL(path.startsWith('/') ? path : `/${path}`, SITE_URL).toString();

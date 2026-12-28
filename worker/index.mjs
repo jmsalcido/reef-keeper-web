@@ -141,7 +141,7 @@ const sendSupportRequest = async (request, env) => {
   }
 
   const from =
-    env.MAILGUN_FROM_EMAIL || `Reef Keeper Support <mailgun@${env.MAILGUN_DOMAIN}>`;
+    env.MAILGUN_FROM_EMAIL || `ReefKeeper Support <mailgun@${env.MAILGUN_DOMAIN}>`;
   const mailgunBaseUrl = (env.MAILGUN_API_BASE_URL || MAILGUN_API_BASE_URL).replace(
     /\/$/,
   );
@@ -149,7 +149,7 @@ const sendSupportRequest = async (request, env) => {
   const mail = new FormData();
   mail.append('from', from);
   mail.append('to', SUPPORT_EMAIL);
-  mail.append('subject', `[Reef Keeper support] ${subject}`);
+  mail.append('subject', `[ReefKeeper support] ${subject}`);
   mail.append(
     'text',
     [

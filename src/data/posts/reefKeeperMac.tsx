@@ -9,7 +9,7 @@ const MacScreenshot = ({ src, alt, caption }: { src: string; alt: string; captio
         src={src}
         alt={alt}
         width={1800}
-        height={1153}
+        height={1190}
         style={{
           display: 'block',
           width: '100%',
@@ -31,10 +31,10 @@ export const reefKeeperMacPost: PublishedPost = {
   category: 'News',
   categoryColor: 'var(--teal-600)',
   readTime: '4 min read',
-  title: 'Reef Keeper Is Coming to the Mac',
-  seoTitle: 'Reef Keeper for Mac: Aquarium Tracker Coming Soon',
+  title: 'ReefKeeper Is Coming to the Mac',
+  seoTitle: 'ReefKeeper for Mac: Aquarium Tracker Coming Soon',
   metaDescription:
-    'Reef Keeper for Mac is in App Store review. See water parameters side by side, type a full test from the keyboard, and sync your tanks with iCloud.',
+    'ReefKeeper for Mac is in App Store review. See water parameters side by side, type a full test from the keyboard, and sync your tanks with iCloud.',
   excerpt:
     'A native Mac app for your aquarium records: every parameter on one screen, a full water test typed in one row, and your tanks in sync with your iPhone. It is in App Store review now.',
   gradient: 'linear-gradient(135deg,var(--teal-400),var(--ocean-900))',
@@ -50,14 +50,14 @@ export const reefKeeperMacPost: PublishedPost = {
         several charts and a water change you half remember.
       </p>
       <p>
-        <strong>So we built Reef Keeper for Mac. It is in App Store review now, and we expect it
+        <strong>So we built ReefKeeper for Mac. It is in App Store review now, and we expect it
         to be available next week, around the start of January 2027.</strong> Apple decides when
         review finishes, so the date could move.
       </p>
 
       <MacScreenshot
         src="/blog/reef-keeper-mac/trends.jpg"
-        alt="Reef Keeper for Mac showing pH, salinity, ammonia, nitrite, nitrate and phosphate charts side by side, with dose markers, care lines and shaded safe ranges."
+        alt="ReefKeeper for Mac showing pH, salinity, ammonia, nitrite, nitrate and phosphate charts side by side, with dose markers, care lines and shaded safe ranges."
         caption="The trends workspace, shown with sample data."
       />
 
@@ -90,7 +90,7 @@ export const reefKeeperMacPost: PublishedPost = {
 
       <MacScreenshot
         src="/blog/reef-keeper-mac/readings.jpg"
-        alt="Readings table in Reef Keeper for Mac, with one row per water test, a column per parameter and an entry row at the top."
+        alt="Readings table in ReefKeeper for Mac, with one row per water test, a column per parameter and an entry row at the top."
         caption="Every test in one table, with a row at the top for the next one. Sample data."
       />
 
@@ -102,7 +102,7 @@ export const reefKeeperMacPost: PublishedPost = {
 
       <MacScreenshot
         src="/blog/reef-keeper-mac/overview.jpg"
-        alt="Aquarium overview in Reef Keeper for Mac with a stable status, ten latest water values and two upcoming maintenance tasks."
+        alt="Aquarium overview in ReefKeeper for Mac saying nitrate is above target, with ten latest water values, the next tasks and an active dosing program."
         caption="An aquarium overview with the latest values and upcoming care. Sample data."
       />
 
@@ -119,10 +119,10 @@ export const reefKeeperMacPost: PublishedPost = {
 
       <ArticleConversionCta
         heading="Get your tanks ready for the Mac"
-        body="Update Reef Keeper on your iPhone or iPad to version 1.10, then turn on iCloud Sync in Settings. When the Mac app arrives, turn on sync there and your tanks will follow."
+        body="Update ReefKeeper on your iPhone or iPad to version 1.10, then turn on iCloud Sync in Settings. When the Mac app arrives, turn on sync there and your tanks will follow."
         articleSlug="reef-keeper-for-mac"
-        articleTitle="Reef Keeper Is Coming to the Mac"
-        downloadLabel="Get Reef Keeper for iPhone and iPad"
+        articleTitle="ReefKeeper Is Coming to the Mac"
+        downloadLabel="Get ReefKeeper for iPhone and iPad"
       />
 
       <h2>What it costs</h2>
@@ -144,7 +144,7 @@ export const reefKeeperMacPost: PublishedPost = {
       <ul>
         <li>macOS 14 or later, on an Intel or Apple silicon Mac.</li>
         <li>For sync, the same iCloud account on each device.</li>
-        <li>On iPhone and iPad, iOS or iPadOS 17 or later and Reef Keeper 1.10 or later.</li>
+        <li>On iPhone and iPad, iOS or iPadOS 17 or later and ReefKeeper 1.10 or later.</li>
       </ul>
       <p>
         We will update this post when the Mac app is available. If there is something you want it

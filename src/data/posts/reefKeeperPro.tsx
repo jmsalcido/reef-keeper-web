@@ -7,10 +7,10 @@ export const reefKeeperProPost: PublishedPost = {
   category: 'Tracking',
   categoryColor: 'var(--teal-600)',
   readTime: '6 min read',
-  title: 'When Is Reef Keeper Pro Worth It?',
-  seoTitle: 'Is Reef Keeper Pro Worth It? Features, Use Cases & Plans',
+  title: 'When Is ReefKeeper Pro Worth It?',
+  seoTitle: 'Is ReefKeeper Pro Worth It? Features, Use Cases & Plans',
   metaDescription:
-    'See when Reef Keeper Pro makes sense: unlimited aquariums, advanced graphs, custom safe ranges, and data export. Compare monthly, yearly, and lifetime plans.',
+    'See when ReefKeeper Pro makes sense: unlimited aquariums, advanced graphs, custom safe ranges, and data export. Compare monthly, yearly, and lifetime plans.',
   excerpt:
     'A second tank, more detailed trends, or records you want to export: here is how to decide whether Pro fits the way you care for your aquariums.',
   gradient: 'linear-gradient(135deg,var(--teal-600),var(--ocean-900))',
@@ -27,7 +27,7 @@ export const reefKeeperProPost: PublishedPost = {
         follow-up: which tank, which parameters, and what changed since the last test?
       </p>
       <p>
-        <strong>Reef Keeper Pro is worth considering when you want to manage more aquariums,
+        <strong>ReefKeeper Pro is worth considering when you want to manage more aquariums,
         review your readings in greater detail, or export the history you have built.</strong>
         Those are practical reasons to upgrade. The right choice depends on which of those jobs
         you actually need the app to do.
@@ -35,7 +35,7 @@ export const reefKeeperProPost: PublishedPost = {
 
       <h2>Start with the habit you already have</h2>
       <p>
-        Before choosing a paid plan, try Reef Keeper with your normal testing routine. Record
+        Before choosing a paid plan, try ReefKeeper with your normal testing routine. Record
         actual results while the test kit is still on the counter. Come back at your next check
         and see whether having that history helps. A useful tracker is one you keep opening after
         the excitement of setting up a tank has passed.
@@ -102,7 +102,7 @@ export const reefKeeperProPost: PublishedPost = {
 
       <ArticleProCta
         articleSlug="is-reef-keeper-pro-worth-it"
-        articleTitle="When Is Reef Keeper Pro Worth It?"
+        articleTitle="When Is ReefKeeper Pro Worth It?"
         placement="inline"
       />
 
@@ -121,7 +121,7 @@ export const reefKeeperProPost: PublishedPost = {
       </p>
 
       <h2>Which Pro benefit would you use this week?</h2>
-      <div className="article-table-scroll" role="region" aria-label="Reasons to choose Reef Keeper Pro" tabIndex={0}>
+      <div className="article-table-scroll" role="region" aria-label="Reasons to choose ReefKeeper Pro" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Your next task</th><th scope="col">Relevant Pro feature</th></tr></thead>
           <tbody>
@@ -143,7 +143,7 @@ export const reefKeeperProPost: PublishedPost = {
         Choose monthly if you prefer a smaller initial commitment, yearly if you expect to use
         Pro throughout the year, or lifetime if you prefer a one-time purchase.
       </p>
-      <div className="article-table-scroll" role="region" aria-label="Reef Keeper Pro plans in US dollars" tabIndex={0}>
+      <div className="article-table-scroll" role="region" aria-label="ReefKeeper Pro plans in US dollars" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Plan</th><th scope="col">US price</th><th scope="col">Good fit when</th></tr></thead>
           <tbody>
@@ -164,7 +164,7 @@ export const reefKeeperProPost: PublishedPost = {
           US App Store listing
         </a>{' '}
         as of September 13, 2026. Local pricing may differ; review the price and terms shown in
-        the app before purchasing. Downloading Reef Keeper is free; Pro is a separate in-app purchase.
+        the app before purchasing. Downloading ReefKeeper is free; Pro is a separate in-app purchase.
       </p>
 
       <h2>Make the upgrade part of a useful routine</h2>

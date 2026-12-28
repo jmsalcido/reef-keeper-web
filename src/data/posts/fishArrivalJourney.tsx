@@ -8,9 +8,9 @@ export const fishArrivalJourneyPost: PublishedPost = {
   categoryColor: 'var(--teal-600)',
   readTime: '6 min read',
   title: 'How to Track New Fish During Their First Week in an Aquarium',
-  seoTitle: 'How to Track New Fish During Their First Week | Reef Keeper',
+  seoTitle: 'How to Track New Fish During Their First Week | ReefKeeper',
   metaDescription:
-    'New fish need a calm first-week routine. Learn what to observe, when to test water, and how Reef Keeper’s Fish Arrival Journey keeps the timeline together.',
+    'New fish need a calm first-week routine. Learn what to observe, when to test water, and how ReefKeeper’s Fish Arrival Journey keeps the timeline together.',
   excerpt:
     'A calm, practical first-week routine for noticing changes, checking water, and keeping every new fish’s arrival history together.',
   gradient: 'linear-gradient(135deg,var(--teal-600),var(--ocean-900))',
@@ -141,7 +141,7 @@ export const fishArrivalJourneyPost: PublishedPost = {
 
       <h2>Keep the fish’s story with the aquarium</h2>
       <p>
-        Reef Keeper 1.5 makes it simpler to <strong>track new fish in an aquarium</strong> without
+        ReefKeeper 1.5 makes it simpler to <strong>track new fish in an aquarium</strong> without
         scattering a fish arrival log across reminders, photo libraries, and test notes. Fish
         Records preserve arrival history, and Fish Arrival Watch provides a guided 7-day observation
         timeline.
@@ -203,10 +203,10 @@ export const fishArrivalJourneyPost: PublishedPost = {
 
       <ArticleConversionCta
         heading="Give every new arrival a clearer first-week record"
-        body="Download Reef Keeper on iPhone and give every new arrival a clearer first-week record."
+        body="Download ReefKeeper on iPhone and give every new arrival a clearer first-week record."
         articleSlug="how-to-track-new-fish-first-week-aquarium"
         articleTitle="How to Track New Fish During Their First Week in an Aquarium"
-        downloadLabel="Download Reef Keeper on iPhone"
+        downloadLabel="Download ReefKeeper on iPhone"
       />
     </>
   ),

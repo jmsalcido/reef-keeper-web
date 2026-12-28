@@ -1,0 +1,633 @@
+/* Landing page. One idea runs through it: a sample tank's nitrate line.
+   Amber is reserved for the reading that leaves the safe range. */
+
+.landing {
+  --gutter: clamp(20px, 4vw, 48px);
+  /* One gap between chapters, a smaller one between related lists.
+     Two lines down the page: the right column starts at 5 of 12 (--cols), and
+     its second half (--half wide) starts the other. Align to one of them. */
+  --chapter: clamp(56px, 6.7vw, 96px);
+  --related: clamp(40px, 4.2vw, 60px);
+  --inner: clamp(24px, 2.8vw, 40px);
+  --cols: minmax(0, 5fr) minmax(0, 7fr);
+  --col-gap: clamp(28px, 4vw, 56px);
+  --half-gap: 28px;
+  --half: calc(((100% - var(--col-gap)) * 7 / 12 - var(--half-gap)) / 2);
+  background: var(--paper);
+  color: var(--text-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.landing .wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.landing h1,
+.landing h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.landing h1 {
+  font-size: clamp(40px, 4.7vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.landing h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.landing h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.landing p {
+  margin: 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.landing img {
+  max-width: 100%;
+  height: auto;
+}
+.landing .fine {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+/* Secondary actions. The App Store button stays the only filled green one. */
+.landing .quiet-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--teal-100);
+  color: var(--teal-600);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.landing .quiet-button:hover {
+  background: var(--green-100);
+}
+.landing .quiet-button.on-green {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.landing .quiet-button.on-green:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.landing .quiet-button:focus-visible {
+  border-radius: var(--radius-md);
+}
+.landing :is(a, summary, .nitrate-plot):focus-visible {
+  outline: 3px solid var(--teal-600);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.landing section[id] {
+  scroll-margin-top: 72px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding-top: clamp(28px, 3.9vw, 56px);
+}
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--half);
+  gap: 24px var(--half-gap);
+  align-items: last baseline;
+}
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.hero-side .fine {
+  margin-top: -4px;
+}
+
+.nitrate {
+  margin: clamp(12px, 3.4vw, 48px) 0 0;
+}
+.nitrate-plot {
+  position: relative;
+  height: clamp(270px, 40vh, 380px);
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.landing .nitrate-plot:focus-visible {
+  outline-offset: -4px;
+}
+.nitrate-band {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--green-100);
+  border-block: 1px solid #a9d3bd;
+}
+.nitrate-band span {
+  position: absolute;
+  bottom: 10px;
+  left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
+  z-index: 1;
+  background: var(--green-100);
+  color: var(--green-600);
+  font-size: 15px;
+  font-weight: 500;
+}
+.nitrate-area {
+  /* Inset by a dot's radius, so the first and last dots touch the margins. */
+  --edge: calc(max(var(--gutter), (100% - 1160px) / 2 + var(--gutter)) + 7px);
+  position: absolute;
+  inset: 0 var(--edge);
+}
+.nitrate-line {
+  position: absolute;
+  inset: 0;
+  animation: nitrate-draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.nitrate-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nitrate-line path {
+  fill: none;
+  stroke: var(--ocean-700);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.nitrate-line i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px;
+  border-radius: 50%;
+  background: var(--ocean-700);
+  transition: transform 120ms ease-out;
+}
+.nitrate-line i.is-above {
+  background: var(--amber-500);
+}
+.nitrate-line i[data-active] {
+  transform: scale(1.7);
+}
+.nitrate-cursor {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  margin-left: -0.5px;
+  border-left: 1px solid var(--ocean-700);
+  opacity: 0.45;
+}
+.nitrate-readout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 22px;
+  translate: -50% -100%;
+  color: var(--ocean-700);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: nitrate-readout 300ms 1.5s ease-out backwards;
+}
+.nitrate-readout.is-above {
+  color: var(--amber-600);
+}
+.nitrate-readout.at-start {
+  translate: -7px -100%;
+  text-align: left;
+}
+.nitrate-readout.at-end {
+  translate: calc(-100% + 7px) -100%;
+  text-align: right;
+}
+.nitrate-readout strong {
+  font-family: var(--font-mono);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.nitrate-readout small {
+  margin-left: -0.4em;
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+.nitrate figcaption {
+  max-width: 1160px;
+  margin: 10px auto 0;
+  padding-inline: var(--gutter);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+@keyframes nitrate-draw {
+  from {
+    clip-path: inset(-20px 100% -20px -20px);
+  }
+  to {
+    clip-path: inset(-20px -20px);
+  }
+}
+@keyframes nitrate-readout {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nitrate-line,
+  .nitrate-readout {
+    animation: none;
+  }
+  .nitrate-line i {
+    transition: none;
+  }
+}
+
+/* ---- Log on iPhone ---- */
+.log {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--col-gap);
+  align-items: center;
+  padding-top: var(--chapter);
+}
+.log-copy {
+  display: grid;
+  gap: 14px;
+}
+.log-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--half-gap);
+}
+.log-phone {
+  width: 100%;
+  border: 7px solid var(--ink-900);
+  border-radius: 42px;
+}
+
+/* ---- Mac: the one strong green section ---- */
+.mac {
+  margin-top: var(--chapter);
+  padding-top: clamp(44px, 5vw, 72px);
+  background: linear-gradient(var(--ocean-700) calc(100% - 140px), var(--paper) 0);
+  color: rgba(255, 255, 255, 0.86);
+}
+.mac-copy {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px var(--col-gap);
+  align-items: first baseline;
+}
+.landing .mac h2 {
+  color: #fff;
+}
+.mac-status {
+  margin-top: 10px !important;
+  color: #fff;
+  font-weight: 500;
+}
+.landing .mac a:focus-visible {
+  outline-color: #fff;
+}
+.mac-window {
+  margin-top: var(--inner);
+  border-radius: clamp(8px, 1.3vw, 16px);
+  box-shadow: 0 0 0 1px rgba(27, 28, 26, 0.14), 0 24px 60px -12px rgba(0, 40, 30, 0.4);
+}
+
+/* ---- Tasks and dosing ---- */
+.care {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--col-gap);
+  align-items: center;
+  padding-top: var(--chapter);
+}
+.care-copy {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---- Free and Pro ---- */
+.plans {
+  margin-top: var(--chapter);
+  padding-block: clamp(44px, 5vw, 72px);
+  background: var(--surface-app);
+}
+.plans-grid {
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-rows: auto 1fr;
+  gap: var(--inner) var(--col-gap);
+  align-items: first baseline;
+}
+/* Read order is heading, table, prices; on wide screens prices sit under the heading. */
+.plans table {
+  grid-area: 1 / 2 / span 2;
+  align-self: start;
+  /* Tables ignore grid baselines, so drop the header onto the heading's first line. */
+  margin-top: calc(clamp(30px, 3.2vw, 44px) * 0.85 - 22px);
+}
+.plans table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.plans thead th {
+  padding: 0 0 8px;
+  color: var(--text-strong);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+}
+.plans tbody :is(th, td) {
+  padding: 9px 16px 9px 0;
+  border-top: 1px solid var(--border-divider);
+  text-align: left;
+  vertical-align: top;
+}
+.plans tbody th {
+  color: var(--text-body);
+  font-weight: 400;
+}
+.plans tbody td {
+  width: calc(25% - var(--half-gap) / 4);
+  color: var(--text-strong);
+  font-weight: 500;
+}
+.plans tbody .plan-no {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.plan-check {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--green-500);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pay {
+  align-self: start;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--white);
+}
+.pay dl {
+  margin: 4px 0 14px;
+}
+.pay dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-divider);
+}
+.pay dt {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.pay dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+.pay :is(dt, dd) span {
+  display: block;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---- Privacy ---- */
+.private {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px var(--col-gap);
+  align-items: first baseline;
+  padding-block: var(--chapter) var(--related);
+}
+
+/* ---- Tools, guides and questions ---- */
+.index {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px var(--col-gap);
+  align-items: first baseline;
+  padding-bottom: var(--related);
+}
+/* Privacy, tools, guides and questions read as one group. */
+.landing :is(.index, .private) h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index li a {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px var(--half-gap);
+  align-items: first baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-divider);
+}
+.index li:last-child a {
+  border-bottom: 1px solid var(--border-divider);
+}
+.index-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.index li:first-child a,
+.faq details:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.index li p {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.index li a:hover h3 {
+  color: var(--teal-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.faq details:first-child summary {
+  padding-top: 0;
+}
+.faq details:first-child summary::after {
+  top: 5px;
+}
+.faq details[open]:first-child summary::after {
+  top: 10px;
+}
+.faq details {
+  border-top: 1px solid var(--border-divider);
+}
+.faq summary {
+  position: relative;
+  padding: 12px 44px 12px 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--teal-600);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.faq details[open] summary::after {
+  top: 22px;
+  rotate: 225deg;
+}
+.faq details p {
+  padding: 0 44px 16px 0;
+  font-size: 16px;
+}
+.faq-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-divider);
+}
+
+/* ---- Final download ---- */
+.start {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 20px var(--col-gap);
+  align-items: center;
+  justify-items: start;
+  padding-block: calc(var(--chapter) - var(--related)) var(--chapter);
+}
+.start-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .hero-copy,
+  .mac-copy,
+  .care,
+  .plans-grid,
+  .private,
+  .index,
+  .log,
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log-phones {
+    grid-template-columns: repeat(2, minmax(0, 270px));
+  }
+  .plans table {
+    grid-area: auto;
+    margin-top: 0;
+  }
+  .index-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mac {
+    background: linear-gradient(var(--ocean-700) calc(100% - 60px), var(--paper) 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .landing h1 {
+    font-size: min(8.8vw, 48px);
+  }
+  .nitrate-line i {
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+  }
+  .nitrate-readout:not(.at-end) {
+    padding-bottom: 38px;
+  }
+  .log-phones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log-phone-second {
+    display: none;
+  }
+  /* Crop to the part that matters so the text stays readable. */
+  .landing .mac-window,
+  .landing .care img {
+    width: 100%;
+    object-fit: cover;
+  }
+  .landing .mac-window {
+    aspect-ratio: 4 / 5;
+    object-position: 88% 0;
+  }
+  .landing .care img {
+    aspect-ratio: 6 / 5;
+    object-position: 0 0;
+  }
+  .index li a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plans tbody :is(th, td) {
+    padding-right: 10px;
+  }
+}
