@@ -127,7 +127,7 @@
 }
 
 .nitrate {
-  margin: clamp(12px, 3.4vw, 48px) 0 0;
+  margin: 72px 0 0;
 }
 .nitrate-plot {
   position: relative;
@@ -136,7 +136,15 @@
   cursor: crosshair;
 }
 .landing .nitrate-plot:focus-visible {
-  outline-offset: -4px;
+  outline: none;
+}
+.landing .nitrate-plot:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -60px 4px 4px;
+  border: 3px solid var(--teal-600);
+  border-radius: 6px;
+  pointer-events: none;
 }
 .nitrate-band {
   position: absolute;
@@ -334,6 +342,20 @@
 .care-copy {
   display: grid;
   gap: 14px;
+}
+
+/* Show the upcoming water change, below the dosing controls. */
+.landing .care img {
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+  aspect-ratio: 600 / 266;
+  object-fit: cover;
+  object-position: center 82.8%;
+  border-radius: var(--radius-xl);
+}
+#guides h3 {
+  text-wrap: balance;
 }
 
 /* ---- Free and Pro ---- */
@@ -611,18 +633,11 @@
     display: none;
   }
   /* Crop to the part that matters so the text stays readable. */
-  .landing .mac-window,
-  .landing .care img {
+  .landing .mac-window {
     width: 100%;
     object-fit: cover;
-  }
-  .landing .mac-window {
     aspect-ratio: 4 / 5;
     object-position: 88% 0;
-  }
-  .landing .care img {
-    aspect-ratio: 6 / 5;
-    object-position: 0 0;
   }
   .index li a {
     grid-template-columns: minmax(0, 1fr);

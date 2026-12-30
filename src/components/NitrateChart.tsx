@@ -33,7 +33,9 @@ const status = (ppm: number) =>
 
 export function NitrateChart() {
   const area = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(LAST);
+  const [selected, setSelected] = useState(LAST);
+  const [preview, setPreview] = useState<number | null>(null);
+  const active = preview ?? selected;
   const point = points[active];
 
   function selectNearest(event: PointerEvent) {
@@ -44,7 +46,12 @@ export function NitrateChart() {
     points.forEach((p, i) => {
       if (Math.abs(p.x - at) < Math.abs(points[nearest].x - at)) nearest = i;
     });
-    setActive(nearest);
+    if (event.pointerType === 'mouse' && event.buttons === 0) {
+      setPreview(nearest);
+    } else {
+      setPreview(null);
+      setSelected(nearest);
+    }
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -58,7 +65,8 @@ export function NitrateChart() {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    setActive(Math.min(LAST, Math.max(0, next)));
+    setPreview(null);
+    setSelected(Math.min(LAST, Math.max(0, next)));
   }
 
   return (
@@ -75,7 +83,7 @@ export function NitrateChart() {
         onKeyDown={onKeyDown}
         onPointerDown={selectNearest}
         onPointerMove={selectNearest}
-        onPointerLeave={(event) => event.pointerType === 'mouse' && setActive(LAST)}
+        onPointerLeave={() => setPreview(null)}
       >
         <div
           className="nitrate-band"

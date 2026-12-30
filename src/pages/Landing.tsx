@@ -70,7 +70,7 @@ const FAQS = [
   },
   {
     q: 'Which parameters can I track?',
-    a: 'Reef tanks track pH, salinity, ammonia, nitrite, nitrate, phosphate, alkalinity, calcium, magnesium and temperature. Freshwater tanks track pH, ammonia, nitrite, nitrate, KH, GH and temperature.',
+    a: 'All tanks track pH, ammonia, nitrite, nitrate and temperature. Freshwater adds KH and GH. Saltwater adds salinity and phosphate. Reef includes all the saltwater tests plus alkalinity, calcium and magnesium.',
   },
   {
     q: 'Is my data backed up?',
@@ -111,7 +111,7 @@ export function Landing() {
                 trend against your safe range, and spot the climb while it is still small.
               </p>
               <AppStoreButton />
-              <p className="fine">Free for one aquarium.</p>
+              <p className="fine">Free for one aquarium, including recurring reminders.</p>
             </div>
           </div>
           <NitrateChart />
@@ -148,20 +148,43 @@ export function Landing() {
           </div>
         </section>
 
+        <section id="care" className="wrap care">
+          <div className="care-copy">
+            <h2>When’s the next water change?</h2>
+            <p>
+              Nitrate reached 22 ppm in our sample tank. A quick check of Tasks on iPhone shows
+              a water change due tomorrow. Mark it done and ReefKeeper schedules the next one.
+            </p>
+            <p>
+              Set recurring reminders for your own routine, from trimming freshwater plants
+              to cleaning a protein skimmer. Reminders are free for one tank.
+            </p>
+          </div>
+          <img
+            src="/landing/iphone-tasks.webp"
+            alt="ReefKeeper Tasks on iPhone. Weekly water change for Living Room Reef, due tomorrow, with a Mark Done button."
+            width={600}
+            height={1304}
+            loading="lazy"
+          />
+        </section>
+
         <section id="mac" className="mac">
           <div className="wrap">
             <div className="mac-copy">
-              <h2>See the whole tank on your Mac.</h2>
+              <div>
+                <h2>See the whole tank on your Mac.</h2>
+                <p className="mac-status">
+                  {MAC_APP_LIVE
+                    ? 'ReefKeeper for Mac is available now. Your tanks sync from iPhone through iCloud.'
+                    : 'ReefKeeper for Mac is coming soon. It is in App Store review now.'}
+                </p>
+              </div>
               <div>
                 <p>
                   The overview tells you which value is outside its range. Trends puts every
                   parameter on the same dates, with doses and water changes marked, so you can see
                   what else moved that month.
-                </p>
-                <p className="mac-status">
-                  {MAC_APP_LIVE
-                    ? 'ReefKeeper for Mac is available now. Your tanks sync from iPhone through iCloud.'
-                    : 'ReefKeeper for Mac is coming soon. It is in App Store review now.'}
                 </p>
                 <Link
                   to="/blog/$slug"
@@ -181,27 +204,6 @@ export function Landing() {
               loading="lazy"
             />
           </div>
-        </section>
-
-        <section id="care" className="wrap care">
-          <div className="care-copy">
-            <h2>Then plan the water change.</h2>
-            <p>
-              Set up the jobs your tank needs, from water changes to cleaning the skimmer. Mark one
-              done and the next is scheduled for you.
-            </p>
-            <p>
-              Dosing programs keep the plan and the pour separate: what you meant to dose, and what
-              you recorded.
-            </p>
-          </div>
-          <img
-            src="/landing/mac-tasks.webp"
-            alt="Tasks in ReefKeeper: the protein skimmer is two days overdue, a 15 gallon water change is due today, and two dosing programs show planned and recorded amounts."
-            width={1576}
-            height={746}
-            loading="lazy"
-          />
         </section>
 
         <section id="pricing" className="plans">

@@ -24,6 +24,7 @@ function NewsletterSignup() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitState === 'loading') return;
 
     const trimmedEmail = email.trim();
 
@@ -49,7 +50,7 @@ function NewsletterSignup() {
 
       setEmail('');
       setSubmitState('success');
-      setMessage('Thanks. You are on the list.');
+      setMessage(`Thanks. ${trimmedEmail} is on the list.`);
     } catch {
       setSubmitState('error');
       setMessage('Could not subscribe right now. Please try again.');
@@ -74,6 +75,7 @@ function NewsletterSignup() {
           required
           placeholder="you@example.com"
           value={email}
+          readOnly={submitState === 'loading'}
           onChange={(event) => {
             setEmail(event.target.value);
             if (submitState !== 'idle' && submitState !== 'loading') {
@@ -117,6 +119,7 @@ function NewsletterSignup() {
           role="status"
           style={{
             margin: '10px 0 0',
+            overflowWrap: 'anywhere',
             color: submitState === 'success' ? 'var(--teal-400)' : '#ffb4ab',
             fontSize: 13,
             lineHeight: 1.45,
@@ -176,9 +179,11 @@ export function Footer() {
               <Link to="/blog/$slug" params={{ slug: 'reef-keeper-for-mac' }} style={colLink}>
                 Mac app
               </Link>
-              <Link to="/blog" style={colLink}>
-                Blog
-              </Link>
+            </div>
+          </div>
+          <div>
+            <div style={colLabel}>Free tools</div>
+            <div style={colWrap}>
               <Link to="/tools/water-change-calculator" style={colLink}>
                 Water change calculator
               </Link>
@@ -188,17 +193,25 @@ export function Footer() {
               <Link to="/tools/aquarium-maintenance-schedule" style={colLink}>
                 Maintenance planner
               </Link>
+            </div>
+          </div>
+          <div>
+            <div style={colLabel}>Resources</div>
+            <div style={colWrap}>
+              <Link to="/blog" style={colLink}>
+                Blog
+              </Link>
               <Link to="/" hash="faq" style={colLink}>
                 FAQ
+              </Link>
+              <Link to="/contact" style={colLink}>
+                Support
               </Link>
             </div>
           </div>
           <div>
             <div style={colLabel}>Company</div>
             <div style={colWrap}>
-              <Link to="/contact" style={colLink}>
-                Support
-              </Link>
               <Link to="/privacy" style={colLink}>
                 Privacy
               </Link>

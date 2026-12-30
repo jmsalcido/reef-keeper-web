@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { APP_STORE_URL } from '../config';
 import { AppleGlyph } from './AppStoreButton';
@@ -8,6 +9,8 @@ import { AppleGlyph } from './AppStoreButton';
  * they route back to the landing page and then scroll to the section.
  */
 export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const onLanding = variant === 'landing';
 
   const sectionLink = (hash: string, label: string) =>
@@ -52,27 +55,53 @@ export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) 
           gap: 24,
         }}
       >
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Link to="/" aria-label="ReefKeeper home" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <img src="/logo-mark.svg" alt="" width={36} height={36} />
           <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text-strong)' }}>
             ReefKeeper
           </span>
         </Link>
-        <div className="rk-nav-links" style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
-          {sectionLink('log', 'iPhone')}
-          {sectionLink('mac', 'Mac')}
-          {sectionLink('pricing', 'Pricing')}
-          {sectionLink('tools', 'Free tools')}
-          <Link
-            to="/blog"
-            style={{
-              fontSize: 14.5,
-              fontWeight: onLanding ? 600 : 700,
-              color: onLanding ? 'var(--text-body)' : 'var(--teal-600)',
+        <div
+          className="rk-nav-sections"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && open) {
+              setOpen(false);
+              toggle.current?.focus();
+            }
+          }}
+        >
+          <button
+            type="button"
+            ref={toggle}
+            className="rk-nav-toggle"
+            aria-expanded={open}
+            aria-controls="site-sections"
+            onClick={(event) => {
+              event.currentTarget.focus();
+              setOpen(!open);
             }}
           >
-            Blog
-          </Link>
+            Menu
+          </button>
+          <div id="site-sections" className="rk-nav-links" onClick={() => setOpen(false)}>
+            {sectionLink('log', 'iPhone')}
+            {sectionLink('mac', 'Mac')}
+            {sectionLink('pricing', 'Pricing')}
+            {sectionLink('tools', 'Free tools')}
+            <Link
+              to="/blog"
+              style={{
+                fontSize: 14.5,
+                fontWeight: onLanding ? 600 : 700,
+                color: onLanding ? 'var(--text-body)' : 'var(--teal-600)',
+              }}
+            >
+              Blog
+            </Link>
+          </div>
         </div>
         <a
           href={APP_STORE_URL}
