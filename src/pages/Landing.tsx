@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { AppStoreButton } from '../components/AppStoreButton';
 import { Footer } from '../components/Footer';
@@ -15,15 +16,18 @@ import '../styles/landing.css';
 
 const latestPosts = publishedPosts.slice(0, 3);
 
-const PLAN_ROWS: { feature: string; free: string | boolean; pro: string | boolean }[] = [
+const INCLUDED = [
   { feature: 'Aquariums', free: '1', pro: 'Unlimited' },
   { feature: 'Water test logging and history', free: true, pro: true },
   { feature: 'Trend charts', free: '1 week, 1 month', pro: 'Up to 1 year' },
   { feature: 'Recurring tasks and reminders', free: true, pro: true },
   { feature: 'iCloud Sync', free: true, pro: true },
+  { feature: 'Weekly Tank Insights', free: 'Summary', pro: 'Full detail' },
+];
+
+const PRO_ONLY = [
   { feature: 'Your own safe ranges', free: false, pro: true },
   { feature: 'Dosing programs', free: false, pro: true },
-  { feature: 'Weekly Tank Insights', free: 'Summary', pro: 'Full detail' },
   { feature: 'Export to CSV, JSON and photos', free: false, pro: true },
 ];
 
@@ -51,7 +55,7 @@ const TOOLS = [
   },
 ] as const;
 
-const FAQS = [
+const BILLING = [
   {
     q: 'Is ReefKeeper free?',
     a: 'Yes, for one aquarium. The free plan includes water test logging, your history, one-week and one-month trend charts, recurring tasks, a weekly summary and iCloud Sync. Pro adds unlimited aquariums, your own safe ranges, charts up to a year, dosing programs, detailed weekly Tank Insights and data export.',
@@ -64,6 +68,9 @@ const FAQS = [
     q: 'How do I cancel or change my plan?',
     a: 'Subscriptions are managed through your Apple Account. On your iPhone, open Settings, tap your name, then Subscriptions. You keep Pro until the end of the period you paid for.',
   },
+];
+
+const TANKS = [
   {
     q: 'Does it work for freshwater and saltwater?',
     a: 'Yes. Each aquarium is set up as reef, saltwater or freshwater, and ReefKeeper picks the parameters and safe ranges to match. For a planted tank, choose freshwater, which includes KH and GH.',
@@ -93,9 +100,12 @@ function PlanValue({ value }: { value: string | boolean }) {
 }
 
 export function Landing() {
+  const [showInsights, setShowInsights] = useState(false);
   return (
     <div className="landing">
-      <JsonLd data={[organizationJsonLd(), applicationProductJsonLd(), faqPageJsonLd(FAQS)]} />
+      <JsonLd
+        data={[organizationJsonLd(), applicationProductJsonLd(), faqPageJsonLd([...BILLING, ...TANKS])]}
+      />
       <Nav variant="landing" />
 
       <main>
@@ -125,10 +135,19 @@ export function Landing() {
               number is checked against that tank’s safe range as you enter it.
             </p>
             <p>
-              Reef, saltwater and freshwater tanks each start with their own parameters and ranges.
+              Each tank starts with its own tests and ranges. Track KH and GH in freshwater,
+              salinity in saltwater, and calcium in a reef tank.
             </p>
           </div>
-          <div className="log-phones">
+          <div className="log-phones" data-insights={showInsights}>
+            <div className="phone-switch" role="group" aria-label="iPhone screenshots">
+              <button type="button" aria-pressed={!showInsights} onClick={() => setShowInsights(false)}>
+                Log a test
+              </button>
+              <button type="button" aria-pressed={showInsights} onClick={() => setShowInsights(true)}>
+                Tank Insights
+              </button>
+            </div>
             <img
               className="log-phone"
               src="/landing/iphone-log.webp"
@@ -153,20 +172,81 @@ export function Landing() {
             <h2>When’s the next water change?</h2>
             <p>
               Nitrate reached 22 ppm in our sample tank. A quick check of Tasks on iPhone shows
-              a water change due tomorrow. Mark it done and ReefKeeper schedules the next one.
+              a 20% water change due today. Mark it done and ReefKeeper schedules the next one.
             </p>
             <p>
               Set recurring reminders for your own routine, from trimming freshwater plants
               to cleaning a protein skimmer. Reminders are free for one tank.
             </p>
           </div>
-          <img
-            src="/landing/iphone-tasks.webp"
-            alt="ReefKeeper Tasks on iPhone. Weekly water change for Living Room Reef, due tomorrow, with a Mark Done button."
-            width={600}
-            height={1304}
-            loading="lazy"
-          />
+          <div className="care-shot">
+            <img
+              src="/landing/iphone-tasks.webp"
+              alt="ReefKeeper Tasks on iPhone. A weekly 20% water change for Living Room Reef is due today."
+              width={1284}
+              height={2778}
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        <section id="pricing" className="plans">
+          <div className="wrap">
+            <div className="plans-grid">
+              <h2>Free for one tank. Pro for the rest.</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <td />
+                    <th scope="col">Free</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                {[
+                  { title: 'Included in both plans', rows: INCLUDED },
+                  { title: 'Only in Pro', rows: PRO_ONLY },
+                ].map(({ title, rows }) => (
+                  <tbody key={title}>
+                    <tr>
+                      <th scope="rowgroup" colSpan={3}>{title}</th>
+                    </tr>
+                    {rows.map((row) => (
+                      <tr key={row.feature}>
+                        <th scope="row">{row.feature}</th>
+                        <td>
+                          <PlanValue value={row.free} />
+                        </td>
+                        <td>
+                          <PlanValue value={row.pro} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+              <div className="pay">
+                <h3>Three ways to pay for Pro</h3>
+                <dl>
+                  {PRICES.map((p) => (
+                    <div key={p.name}>
+                      <dt>
+                        {p.name}
+                        <span>{p.note}</span>
+                      </dt>
+                      <dd>
+                        {p.price}
+                        <span>{p.unit}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="fine">
+                  Every option unlocks the same features. You upgrade inside the app. Prices are in
+                  US dollars, and subscriptions renew until you cancel.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="mac" className="mac">
@@ -195,6 +275,11 @@ export function Landing() {
                 </Link>
               </div>
             </div>
+            <div
+              className="mac-detail"
+              role="img"
+              aria-label="Mac overview showing nitrate above target at 22 ppm alongside ammonia and nitrite readings."
+            />
             <img
               className="mac-window"
               src="/landing/mac-overview.webp"
@@ -203,57 +288,6 @@ export function Landing() {
               height={1323}
               loading="lazy"
             />
-          </div>
-        </section>
-
-        <section id="pricing" className="plans">
-          <div className="wrap">
-            <div className="plans-grid">
-              <h2>Free for one tank. Pro for the rest.</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <td />
-                    <th scope="col">Free</th>
-                    <th scope="col">Pro</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {PLAN_ROWS.map((row) => (
-                    <tr key={row.feature}>
-                      <th scope="row">{row.feature}</th>
-                      <td>
-                        <PlanValue value={row.free} />
-                      </td>
-                      <td>
-                        <PlanValue value={row.pro} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div className="pay">
-                <h3>Three ways to pay for Pro</h3>
-                <dl>
-                  {PRICES.map((p) => (
-                    <div key={p.name}>
-                      <dt>
-                        {p.name}
-                        <span>{p.note}</span>
-                      </dt>
-                      <dd>
-                        {p.price}
-                        <span>{p.unit}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="fine">
-                  Every option unlocks the same features. You upgrade inside the app. Prices are in
-                  US dollars, and subscriptions renew until you cancel.
-                </p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -302,11 +336,19 @@ export function Landing() {
         <section id="faq" className="wrap index faq">
           <h2>Questions</h2>
           <div>
-            {FAQS.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
+            {[
+              { title: 'Plans and billing', questions: BILLING },
+              { title: 'Tank setup and data', questions: TANKS },
+            ].map(({ title, questions }) => (
+              <div className="faq-group" key={title}>
+                <h3>{title}</h3>
+                {questions.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
             ))}
             <div className="faq-more">
               <p>Have another question?</p>

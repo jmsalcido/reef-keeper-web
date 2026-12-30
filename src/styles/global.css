@@ -317,6 +317,11 @@ img {
   .rk-nav-links a:hover {
     background: var(--teal-100);
   }
+  .rk-nav-toggle,
+  .rk-nav > a:last-child {
+    min-height: 44px;
+    min-width: 44px;
+  }
   .rk-nav > a:last-child {
     gap: 6px !important;
     padding: 8px 12px 8px 10px !important;

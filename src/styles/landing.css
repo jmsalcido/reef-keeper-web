@@ -127,7 +127,7 @@
 }
 
 .nitrate {
-  margin: 72px 0 0;
+  margin: var(--inner) 0 0;
 }
 .nitrate-plot {
   position: relative;
@@ -250,10 +250,13 @@
 }
 .nitrate figcaption {
   max-width: 1160px;
-  margin: 10px auto 0;
+  margin: 0 auto 72px;
   padding-inline: var(--gutter);
   color: var(--text-muted);
   font-size: 15px;
+}
+.nitrate-plot[data-interacted="true"] :is(.nitrate-line, .nitrate-readout) {
+  animation: none;
 }
 @keyframes nitrate-draw {
   from {
@@ -289,6 +292,10 @@
 .log-copy {
   display: grid;
   gap: 14px;
+}
+.phone-switch,
+.mac-detail {
+  display: none;
 }
 .log-phones {
   display: grid;
@@ -344,15 +351,22 @@
   gap: 14px;
 }
 
-/* Show the upcoming water change, below the dosing controls. */
-.landing .care img {
+/* Match the Due Today section of the 1.14 iPhone capture. */
+.care-shot {
   width: 100%;
   max-width: 460px;
   justify-self: center;
-  aspect-ratio: 600 / 266;
-  object-fit: cover;
-  object-position: center 82.8%;
+  aspect-ratio: 280 / 115;
+  overflow: hidden;
   border-radius: var(--radius-xl);
+}
+.landing .care-shot img {
+  margin-left: -10%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
+  width: 120%;
+  max-width: none;
 }
 #guides h3 {
   text-wrap: balance;
@@ -502,8 +516,7 @@
   align-items: flex-start;
   gap: 14px;
 }
-.index li:first-child a,
-.faq details:first-child {
+.index li:first-child a {
   border-top: 0;
   padding-top: 0;
 }
@@ -519,14 +532,15 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.faq details:first-child summary {
-  padding-top: 0;
+.faq-group + .faq-group {
+  margin-top: 28px;
 }
-.faq details:first-child summary::after {
-  top: 5px;
-}
-.faq details[open]:first-child summary::after {
-  top: 10px;
+.landing .faq-group h3,
+.plans tbody th[scope="rowgroup"] {
+  color: var(--ocean-700);
+  font-weight: 700;
+  font-size: 16px;
+  padding-bottom: 12px;
 }
 .faq details {
   border-top: 1px solid var(--border-divider);
@@ -628,16 +642,64 @@
   }
   .log-phones {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 350px;
+    justify-self: center;
+    width: 100%;
+    gap: 16px;
   }
-  .log-phone-second {
+  .phone-switch {
+    scroll-margin-top: 72px;
+    display: flex;
+    background: var(--surface-sunken);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+  }
+  .phone-switch button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--text-body);
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+  .phone-switch button[aria-pressed="true"] {
+    background: var(--white);
+    color: var(--ocean-900);
+    box-shadow: var(--shadow-xs);
+  }
+  .log-phones[data-insights="false"] .log-phone-second,
+  .log-phones[data-insights="true"] .log-phone:not(.log-phone-second),
+  .landing .mac-window {
     display: none;
   }
-  /* Crop to the part that matters so the text stays readable. */
-  .landing .mac-window {
-    width: 100%;
-    object-fit: cover;
-    aspect-ratio: 4 / 5;
-    object-position: 88% 0;
+  /* Two complete details from the same overview: alert and test values. */
+  .mac-detail {
+    display: block;
+    max-width: 460px;
+    margin: var(--inner) auto 0;
+    overflow: hidden;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .mac-detail::before,
+  .mac-detail::after {
+    content: '';
+    display: block;
+    background: url('/landing/mac-overview.webp') no-repeat;
+  }
+  .mac-detail::before {
+    aspect-ratio: 375 / 112;
+    background-size: 194.67% auto;
+    background-position: 92% 14.5%;
+  }
+  .mac-detail::after {
+    aspect-ratio: 334 / 64;
+    background-size: 218.56% auto;
+    background-position: 94.3% 48%;
   }
   .index li a {
     grid-template-columns: minmax(0, 1fr);

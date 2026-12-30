@@ -88,8 +88,8 @@ export function Nav({ variant = 'landing' }: { variant?: 'landing' | 'inner' }) 
           </button>
           <div id="site-sections" className="rk-nav-links" onClick={() => setOpen(false)}>
             {sectionLink('log', 'iPhone')}
-            {sectionLink('mac', 'Mac')}
             {sectionLink('pricing', 'Pricing')}
+            {sectionLink('mac', 'Mac')}
             {sectionLink('tools', 'Free tools')}
             <Link
               to="/blog"

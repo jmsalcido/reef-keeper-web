@@ -35,10 +35,13 @@ export function NitrateChart() {
   const area = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(LAST);
   const [preview, setPreview] = useState<number | null>(null);
+  const [interacted, setInteracted] = useState(false);
   const active = preview ?? selected;
   const point = points[active];
 
-  function selectNearest(event: PointerEvent) {
+  function selectNearest(event: PointerEvent, commit = false) {
+    if (!event.isPrimary) return;
+    setInteracted(true);
     const box = area.current?.getBoundingClientRect();
     if (!box) return;
     const at = ((event.clientX - box.left) / box.width) * 100;
@@ -46,7 +49,7 @@ export function NitrateChart() {
     points.forEach((p, i) => {
       if (Math.abs(p.x - at) < Math.abs(points[nearest].x - at)) nearest = i;
     });
-    if (event.pointerType === 'mouse' && event.buttons === 0) {
+    if (!commit) {
       setPreview(nearest);
     } else {
       setPreview(null);
@@ -65,14 +68,19 @@ export function NitrateChart() {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    setInteracted(true);
     setPreview(null);
     setSelected(Math.min(LAST, Math.max(0, next)));
   }
 
   return (
     <figure className="nitrate">
+      <figcaption>
+        A sample tank, tested about twice a week over 30 days. Tap a point or use the arrow keys to explore.
+      </figcaption>
       <div
         className="nitrate-plot"
+        data-interacted={interacted}
         role="slider"
         tabIndex={0}
         aria-label="Nitrate tests over 30 days in a sample tank"
@@ -81,15 +89,29 @@ export function NitrateChart() {
         aria-valuenow={active + 1}
         aria-valuetext={`${when(point.daysAgo)}, ${point.ppm} ppm, ${status(point.ppm).toLowerCase()} ppm`}
         onKeyDown={onKeyDown}
-        onPointerDown={selectNearest}
-        onPointerMove={selectNearest}
+        onFocus={() => setInteracted(true)}
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          selectNearest(event);
+        }}
+        onPointerMove={(event) => {
+          if (event.pointerType === 'mouse' || event.currentTarget.hasPointerCapture(event.pointerId)) {
+            selectNearest(event);
+          }
+        }}
+        onPointerUp={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) selectNearest(event, true);
+        }}
+        onPointerCancel={() => setPreview(null)}
+        onLostPointerCapture={() => setPreview(null)}
         onPointerLeave={() => setPreview(null)}
       >
         <div
           className="nitrate-band"
           style={{ top: `${y(SAFE_MAX)}%`, bottom: `${100 - y(SAFE_MIN)}%` }}
         >
-          <span>Safe range, 2–20 ppm</span>
+          <span>This tank’s range: 2–20 ppm</span>
         </div>
 
         <div ref={area} className="nitrate-area">
@@ -128,9 +150,6 @@ export function NitrateChart() {
           </output>
         </div>
       </div>
-      <figcaption>
-        A sample tank, tested about twice a week. Move along the line to see each test.
-      </figcaption>
     </figure>
   );
 }
